@@ -8,8 +8,8 @@ This wiki is split by audience:
 
 | You are | Read |
 |---|---|
-| Server owner / admin | [Commands and permissions](Commands-and-Permissions.md), then [Writing your own effects](Writing-Effects.md) |
-| Plugin developer | [For developers](For-Developers.md) |
+| Server owner / admin | [Commands and permissions](https://github.com/utophii/VEngine/wiki/Commands-and-Permissions), then [Writing your own effects](https://github.com/utophii/VEngine/wiki/Writing-Effects) |
+| Plugin developer | [For developers](https://github.com/utophii/VEngine/wiki/For-Developers) |
 
 ## Requirements and installation
 
@@ -27,5 +27,5 @@ plugins/VEngine/
 
 ## Deeper documentation
 
-- Formula functions, variables and YAML schema: [Parametric-Effects.md](Parametric-Effects.md)
-- Kotlin DSL and SPI reference: [Developer-Guide.md](Developer-Guide.md)
+- Formula functions, variables and YAML schema: [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects)
+- Kotlin DSL and SPI reference: [Developer Guide](https://github.com/utophii/VEngine/wiki/Developer-Guide)

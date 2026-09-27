@@ -48,7 +48,7 @@ val handle: EffectHandle? = player.location.playEffect("helix") {
 ```
 
 `playEffect` is an extension function on [`org.bukkit.Location`](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Location.html).
-It returns an [`EffectHandle`](../../vengine-api/src/main/kotlin/com/utophii/api/EffectHandle.kt) or `null` when no such
+It returns an [`EffectHandle`](https://github.com/utophii/VEngine/blob/main/vengine-api/src/main/kotlin/com/utophii/api/EffectHandle.kt) or `null` when no such
 effect is registered.
 
 > Requirement: `FXEngine.initialize(plugin)` must already have run (it happens in `VEngine.onEnable()`).
@@ -132,7 +132,7 @@ if you want a live, animated effect.
 
 VEngine is an **engine for creating effects**, not a "catalog of ready-made ones". Everything is built
 on **atoms**: a small set of building blocks from which you compose effects (YAML layers, formulas,
-modifiers, DSL). Most atoms are **formulas** (see [PARAMETRIC.md](Parametric-Effects.md)); only three
+modifiers, DSL). Most atoms are **formulas** (see [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects)); only three
 irreducible ones remain as code.
 
 ### Irreducible atoms (Kotlin)

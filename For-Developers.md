@@ -33,7 +33,7 @@ player.location.playEffect("helix") {
 
 Also available: `location.playParametric { ... }` for one-off formula effects defined in code.
 The full option-by-option reference lives in
-[Developer-Guide.md](Developer-Guide.md).
+[Developer Guide.md](https://github.com/utophii/VEngine/wiki/Developer-Guide).
 
 ## Registering effects from your plugin (SPI)
 

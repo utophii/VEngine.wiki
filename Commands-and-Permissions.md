@@ -48,4 +48,4 @@ Changes apply with `/ve reload`.
   bundled files appear after updates.
 - `/ve reload` reloads all effect files. Broken files are skipped with a clear warning in the
   console - see the troubleshooting section in
-  [Writing your own effects](Writing-Effects.md#troubleshooting).
+  [Writing your own effects](https://github.com/utophii/VEngine/wiki/Writing-Effects#troubleshooting).

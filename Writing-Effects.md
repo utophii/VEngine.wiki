@@ -45,7 +45,7 @@ Quick reference:
 | `particle`, `duration` | `FLAME`, `60` | file-level defaults |
 
 Multiplication is always explicit: write `R * cos(t)`, not `R cos(t)`. Full function list and
-surface examples: [Parametric-Effects.md](Parametric-Effects.md).
+surface examples: [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects).
 
 Built-in atoms you can play or reuse as layers: `sphere`, `helix`, `torus`, `rosette`,
 `lissajous`, `torus_knot`, `beam`, `spline_beam`, `supershape`, `rk4_trajectory`, `lorenz`.
