@@ -2,7 +2,7 @@
 
 VEngine is an animated particle effect engine for Minecraft servers. It plays visual effects
 (spirals, rings, comets, beams, portals) anywhere in the world and lets you author your own
-effects as plain YAML files — no Java, no restart, no client mods.
+effects as plain YAML files - no Java, no restart, no client mods.
 
 This wiki is split by audience:
 
