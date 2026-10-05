@@ -8,13 +8,15 @@ This wiki is split by audience:
 
 | You are | Read |
 |---|---|
-| Server owner / admin | [Commands and permissions](https://github.com/utophii/VEngine/wiki/Commands-and-Permissions), then [Writing your own effects](https://github.com/utophii/VEngine/wiki/Writing-Effects) |
+| Server owner / admin | [Commands and permissions](https://github.com/utophii/VEngine/wiki/Commands-and-Permissions), [Placeholders](https://github.com/utophii/VEngine/wiki/Placeholders), then [Writing your own effects](https://github.com/utophii/VEngine/wiki/Writing-Effects) |
 | Plugin developer | [For developers](https://github.com/utophii/VEngine/wiki/For-Developers) |
 
 ## Requirements and installation
 
 - Paper or Spigot **1.21.6 - 26.x**, Java 21+ (26.x servers need Java 25; the jar runs on both)
 - Put `VEngine-<version>.jar` into `plugins/`, restart, run `/ve play traveling_comet`
+- [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi) is optional. When it is installed, `%vengine_*%`
+  placeholders are available - see [Placeholders](https://github.com/utophii/VEngine/wiki/Placeholders)
 - The `vengine-api` / `vengine-core` jars on the download page are for developers only
 
 After the first start you get:

@@ -40,6 +40,9 @@ Notes:
 
 Changes apply with `/ve reload`.
 
+PlaceholderAPI tokens that read this value, and the rest of the engine state, are listed in
+[Placeholders](https://github.com/utophii/VEngine/wiki/Placeholders).
+
 ## Effect files
 
 - Every file in `plugins/VEngine/effects/*.yml` is one effect; the file name (or its `id:` field)
