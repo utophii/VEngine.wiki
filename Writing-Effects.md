@@ -48,7 +48,9 @@ Multiplication is always explicit: write `R * cos(t)`, not `R cos(t)`. Full func
 surface examples: [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects).
 
 Built-in atoms you can play or reuse as layers: `sphere`, `helix`, `torus`, `rosette`,
-`lissajous`, `torus_knot`, `beam`, `spline_beam`, `supershape`, `rk4_trajectory`, `lorenz`.
+`lissajous`, `torus_knot`, `beam`, `spline_beam`, `supershape`, `rk4_trajectory`, and the strange
+attractors `lorenz`, `aizawa`, `thomas`, `rossler`, `halvorsen`. Their parameters are listed in the
+[Developer Guide](https://github.com/utophii/VEngine/wiki/Developer-Guide#3-primitive-atoms-and-their-parameters).
 
 ---
 
@@ -74,9 +76,26 @@ layers:
       turns: 5
     modifiers: []             # see below
     animation: {}             # see below
+    display: {}               # optional: models instead of particles, see below
 ```
 
 Colors accept `{r, g, b}` maps or hex strings (`"#FF8800"`, `FF8800`).
+
+### Display entities
+
+Add a `display:` block to a layer and it places an item, block or text model at every point
+instead of a particle:
+
+```yaml
+display:
+  type: item                  # item | block | text
+  material: AMETHYST_CLUSTER
+  size: 0.7
+  spin: {x: 0, y: 0.12, z: 0} # radians per tick
+  glow: "#B26BFF"
+```
+
+All keys, animation targets and limits: [Display entities](https://github.com/utophii/VEngine/wiki/Display-Entities).
 
 ### Modifiers
 
@@ -126,7 +145,8 @@ animation:
 ```
 
 Track targets: `scale`, `rotationYaw`, `rotationPitch`, `rotationRoll`, `tiltAngle`,
-`parameters.<name>` (your formula parameter), `color.r`, `color.g`, `color.b`.
+`parameters.<name>` (your formula parameter), `color.r`, `color.g`, `color.b`, and - on layers with
+a `display:` block - `display.size`, `display.rotation.x`, `display.rotation.y`, `display.rotation.z`.
 
 ### Orientation cheat sheet
 
@@ -141,7 +161,7 @@ the layer tilts in its own frame first, then turns around the world's vertical a
 `traveling_comet.yml` (bundled) is the reference build: a sphere head and a helix trail share a
 three-leg flight path through a YAML anchor, while a rosette gate ping-pongs at the spawn point.
 Open it in `plugins/VEngine/effects/` and read it top to bottom - it uses nearly every feature on
-this page.
+this page. For display entities, read `crystal_ward.yml` next.
 
 ## Troubleshooting
 
@@ -151,4 +171,6 @@ this page.
 | `Skipping layer for unknown primitive effect '<name>'` | Layer references an effect name that does not exist (typo, or the atom file failed to load) |
 | `Skipping parametric effect '<file>': one of the x/y/z formulas is invalid` | Formula syntax error - often a missing `*` or unbalanced parenthesis |
 | Nothing visible, no warnings | `duration` too short (YAML default is 60 ticks; `/ve play` lets you override), particle typo, or you are beyond `view-distance` in `config.yml` |
+| `Unknown display type '<name>'` | `display.type` must be `item`, `block` or `text`; the layer falls back to particles |
+| Display layer shows fewer models than points | A layer is capped at 256 display entities |
 | Effect plays but does not move | Motion legs need `ticks > 0`, and the layer must live long enough to reach the waypoint |

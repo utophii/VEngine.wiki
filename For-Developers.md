@@ -31,7 +31,9 @@ player.location.playEffect("helix") {
 }
 ```
 
-Also available: `location.playParametric { ... }` for one-off formula effects defined in code.
+Also available: `location.playParametric { ... }` for one-off formula effects defined in code,
+and `display(DisplayOptions(...))` inside any config block to render item/block/text display
+entities instead of particles.
 The full option-by-option reference lives in
 [Developer Guide.md](https://github.com/utophii/VEngine/wiki/Developer-Guide).
 

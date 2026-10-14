@@ -72,6 +72,63 @@ All methods configure an effect and its **common** properties. The full table is
 | `speed()` | `Double` | "Extra" particle speed/parameter. | `speed(0.1)` |
 | `offset(x, y, z)` | `Double, Double, Double` | Anisotropic spread per axis. | `offset(0.1, 0.1, 0.1)` |
 | `offset(spread)` | `Double` | Isotropic spread on all axes. | `offset(0.2)` |
+| `display()` | `DisplayOptions` | Render [display entities](#display-entities) at the points instead of particles. | `display(DisplayOptions(type = DisplayOptions.Type.ITEM))` |
+
+### Display entities
+
+`display(DisplayOptions(...))` places one item, block or text display entity at every point the
+effect calculates, instead of a particle. `DisplayOptions` lives in `vengine-api`
+(`com.utophii.api.DisplayOptions`) and mirrors the YAML `display:` block:
+
+```kotlin
+import com.utophii.api.DisplayOptions
+import org.bukkit.Color
+import org.bukkit.Material
+import org.bukkit.util.Vector
+
+player.location.playEffect("helix") {
+    duration(160L)
+    parameters(mapOf("radius" to 1.4, "height" to 0.0, "turns" to 1.0, "points" to 6.0))
+    display(
+        DisplayOptions(
+            type = DisplayOptions.Type.ITEM,
+            material = Material.AMETHYST_CLUSTER,
+            size = Vector(0.7, 0.7, 0.7),
+            spin = Vector(0.0, 0.12, 0.0),      // radians per tick
+            phase = 5.0,                        // ticks of spin offset between pieces
+            blockLight = 15, skyLight = 15,
+            glowColor = Color.fromRGB(0xB26BFF),
+        )
+    )
+}
+```
+
+| Property | Default | Description |
+|---|---|---|
+| `type` | `ITEM` | `ITEM`, `BLOCK` or `TEXT`. |
+| `material` | `AMETHYST_SHARD` | Item model (`ITEM`) or block state (`BLOCK`). |
+| `text` | empty | MiniMessage lines for `TEXT`; point `i` shows `text[i % text.size]`. |
+| `size` | `(0.5, 0.5, 0.5)` | Per-axis model scale in blocks, multiplied by `scale`. |
+| `rotation` / `spin` | zero | Base local rotation (radians, X→Y→Z) and angular velocity (radians/tick). |
+| `phase` | `0.0` | Spin offset in ticks between consecutive points. |
+| `billboard` | `null` | `null` = `FIXED` for item/block, `CENTER` for text. |
+| `blockLight` / `skyLight` | `null` | Forced light `0..15`; `null` = world light. |
+| `glowColor` | `null` | Outline glow color; `null` = no glow. |
+| `interpolationTicks` | `2` | Client interpolation for movement and transformation (`0..59`). |
+| `viewRange` | `null` | Render distance multiplier (`1.0` = 64 blocks); `null` = engine view distance. |
+| `shadowRadius` / `shadowStrength` | `0.0` / `1.0` | Ground shadow. |
+| `textBackground` / `textShadow` / `seeThrough` | `null` / `false` / `false` | `TEXT` styling. |
+| `withParticles` | `false` | Also spawn the effect's particles at the same points. |
+
+Notes:
+
+- Works with every effect - built-in atoms, formula atoms, scripted layers and your own
+  `AbstractParticleEffect` subclasses - because the swap happens in the shared frame renderer.
+- Entities are spawned on the server thread, are non-persistent, are capped at 256 per effect
+  (or per scripted layer), and are removed when the handle is cancelled or the effect ends.
+- With `receivers(...)` set, the entities are hidden from every other player.
+- YAML reference and animation targets (`display.size`, `display.rotation.x/y/z`):
+  [Display entities](https://github.com/utophii/VEngine/wiki/Display-Entities).
 
 ### Transformations
 
@@ -132,15 +189,24 @@ if you want a live, animated effect.
 
 VEngine is an **engine for creating effects**, not a "catalog of ready-made ones". Everything is built
 on **atoms**: a small set of building blocks from which you compose effects (YAML layers, formulas,
-modifiers, DSL). Most atoms are **formulas** (see [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects)); only three
-irreducible ones remain as code.
+modifiers, DSL). Most atoms are **formulas** (see [Parametric Effects](https://github.com/utophii/VEngine/wiki/Parametric-Effects)); only the
+irreducible ones - a uniform sphere and numerically integrated systems - remain as code.
 
 ### Irreducible atoms (Kotlin)
 | Name | Parameters | Why code |
 |---|---|---|
 | `sphere` | `radius` (1.5), `points` (160), `angularSpeed` (0.04) | Uniform Fibonacci sphere distribution (not a θ/φ grid). |
 | `rk4_trajectory` | `steps`, `timeStep`, `initialX/Y/Z`, `initialVelocityX/Y/Z`, `gravityX/Y/Z`, `drag`, `curlStrength`, `curlFrequency`, `curlOctaves`, `curlEpsilon` | Numerical ODE integration. |
-| `lorenz` | `sigma` (10), `rho` (28), `beta` (8/3), `dt`, `steps`, `angularSpeed` | Numerical attractor integration. |
+| `lorenz` | `sigma` (10), `rho` (28), `beta` (8/3), `dt` (0.015), `steps` (220), `angularSpeed` (0.03) | Numerical attractor integration. |
+| `aizawa` | `alpha` (0.06), `beta` (0.235), `gamma` (12.47), `dt` (0.015), `steps` (220), `angularSpeed` (0.03) | Numerical attractor integration. |
+| `thomas` | `b` (0.211), `dt` (0.025), `steps` (220), `angularSpeed` (0.03) | Numerical attractor integration. |
+| `rossler` | `a` (0.1), `b` (0.2), `c` (5.7), `dt` (0.02), `steps` (220), `angularSpeed` (0.03) | Numerical attractor integration. |
+| `halvorsen` | `a` (1.1), `dt` (0.01), `steps` (220), `angularSpeed` (0.03) | Numerical attractor integration. |
+
+The attractors draw one particle per integration step (`steps` = particle count) and spin around
+the vertical axis at `angularSpeed`. `dt` stretches or shortens the visible trajectory; small
+parameter changes can turn a strange attractor into a fixed point or a blow-up, so tweak in small
+increments.
 
 ### Formula atoms (YAML in `effects/`)
 Atoms defined by formulas. Their parameters are the formula variables (via `parameter`/`parameters`).
@@ -428,7 +494,7 @@ override fun onEnable() {
 }
 ```
 
-The registered effect becomes a **primitive atom**: available via `/ve spawn`, `getEffect(name)`, the
+The registered effect becomes a **primitive atom**: available via `/ve play`, `FXEngine.effect(name)`, the
 DSL `playEffect("my_beam")`, and it can be used as a base layer in YAML scripts.
 
 Key `FXEngine` methods:
